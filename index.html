@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Campaign Lab — A Marketing & Ads Masterclass</title>
+<style>
+  :root{
+    --ink:#16140f;
+    --paper:#fbf7ef;
+    --signal:#e2473a;      /* warm red signal */
+    --electric:#2d4be0;    /* a contrasting cobalt */
+    --gold:#c8922a;
+    --muted:#6f6a5e;
+    --line:#d8d0bf;
+    --card:#fffdf8;
+    --shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(20,18,12,.4);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;color-scheme:light;background:#fbf7ef}
+  body{
+    background:var(--paper)!important;
+    color:var(--ink)!important;
+    font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"SFMono-Regular",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    border-bottom:2px solid var(--ink);
+    padding:64px 0 44px;
+    background:
+      radial-gradient(120% 80% at 100% 0%,rgba(45,75,224,.06),transparent 60%),
+      radial-gradient(90% 70% at 0% 0%,rgba(226,71,58,.07),transparent 55%);
+  }
+  .kicker{
+    font-family:"SFMono-Regular",ui-monospace,monospace;
+    letter-spacing:.32em;text-transform:uppercase;font-size:11px;
+    color:var(--signal);margin-bottom:22px;font-weight:600;
+  }
+  h1{
+    font-size:clamp(38px,7vw,76px);
+    line-height:.98;font-weight:800;letter-spacing:-.02em;
+    margin-bottom:18px;
+  }
+  h1 em{font-style:italic;color:var(--signal)}
+  .lede{font-size:clamp(17px,2.4vw,22px);max-width:60ch;color:#36322a}
+  .hero-meta{
+    margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 28px;
+    font-family:"SFMono-Regular",ui-monospace,monospace;font-size:12px;
+    color:var(--muted);letter-spacing:.04em;
+  }
+  .hero-meta b{color:var(--ink)}
+
+  /* ---------- TOC ---------- */
+  nav.toc{
+    position:sticky;top:0;z-index:40;background:rgba(251,247,239,.93);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:11px 24px}
+  nav.toc a{
+    white-space:nowrap;font-family:"SFMono-Regular",ui-monospace,monospace;
+    font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted);text-decoration:none;padding:6px 11px;border-radius:6px;
+  }
+  nav.toc a:hover{color:var(--ink);background:#efe9db}
+
+  /* ---------- MODULE ---------- */
+  section.module{padding:74px 0;border-bottom:1px solid var(--line)}
+  .mod-head{display:flex;align-items:baseline;gap:18px;margin-bottom:8px}
+  .mod-num{
+    font-family:"SFMono-Regular",ui-monospace,monospace;
+    font-size:13px;color:#fff;background:var(--ink);
+    padding:5px 10px;border-radius:5px;letter-spacing:.06em;flex:none;
+  }
+  .mod-head h2{font-size:clamp(27px,4.5vw,42px);letter-spacing:-.01em;line-height:1.05}
+  .mod-sub{color:var(--muted);font-size:16px;margin:14px 0 30px;max-width:66ch;font-style:italic}
+
+  h3{font-size:22px;margin:38px 0 12px;letter-spacing:-.01em}
+  h4{font-size:16px;margin:24px 0 8px;font-family:"SFMono-Regular",ui-monospace,monospace;letter-spacing:.02em;color:var(--electric)}
+  p{margin-bottom:14px;max-width:72ch}
+  ul,ol{margin:0 0 16px 22px;max-width:70ch}
+  li{margin-bottom:7px}
+  strong{font-weight:700}
+
+  /* secret callouts */
+  .secret{
+    border-left:3px solid var(--signal);
+    background:linear-gradient(90deg,rgba(226,71,58,.06),transparent);
+    padding:16px 20px;margin:20px 0;border-radius:0 8px 8px 0;
+  }
+  .secret .tag{
+    font-family:"SFMono-Regular",ui-monospace,monospace;font-size:10.5px;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--signal);font-weight:700;
+    display:block;margin-bottom:6px;
+  }
+  .pitfall{border-left-color:var(--gold);background:linear-gradient(90deg,rgba(200,146,42,.08),transparent)}
+  .pitfall .tag{color:var(--gold)}
+
+  /* step list */
+  .steps{counter-reset:step;list-style:none;margin-left:0}
+  .steps li{position:relative;padding-left:46px;margin-bottom:18px}
+  .steps li::before{
+    counter-increment:step;content:counter(step);
+    position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;
+    border:2px solid var(--ink);display:grid;place-items:center;
+    font-family:"SFMono-Regular",ui-monospace,monospace;font-size:13px;font-weight:700;
+  }
+
+  /* cards / grids */
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:22px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;box-shadow:var(--shadow)}
+  .card h4{margin-top:0;color:var(--ink)}
+
+  /* platform tabs styling via details */
+  details.platform{border:1px solid var(--line);border-radius:10px;margin:14px 0;background:var(--card);overflow:hidden}
+  details.platform>summary{
+    cursor:pointer;list-style:none;padding:18px 22px;font-weight:700;font-size:19px;
+    display:flex;align-items:center;gap:12px;
+  }
+  details.platform>summary::-webkit-details-marker{display:none}
+  details.platform>summary::after{content:"+";margin-left:auto;font-family:monospace;color:var(--signal);font-size:24px;transition:transform .2s}
+  details.platform[open]>summary::after{transform:rotate(45deg)}
+  .pf-dot{width:12px;height:12px;border-radius:3px;flex:none}
+  details.platform .body{padding:4px 22px 22px;border-top:1px solid var(--line)}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:"SFMono-Regular",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+  .resource a{color:var(--electric);text-decoration:none;border-bottom:1px solid rgba(45,75,224,.3)}
+  .resource a:hover{border-bottom-color:var(--electric)}
+  .resource li{margin-bottom:10px}
+  .src{font-family:"SFMono-Regular",ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-left:6px}
+
+  footer{padding:54px 0 80px;text-align:center;color:var(--muted)}
+  footer .big{font-size:clamp(24px,4vw,40px);color:var(--ink);font-weight:800;letter-spacing:-.01em;margin-bottom:14px;font-style:italic}
+
+  .formula{font-family:"SFMono-Regular",ui-monospace,monospace;background:var(--ink);color:#f6f1e6;padding:14px 18px;border-radius:8px;margin:16px 0;font-size:14px;overflow-x:auto}
+  .formula .hl{color:#ffd27a}
+
+  @media (max-width:600px){
+    .mod-head{flex-direction:column;gap:10px}
+    section.module{padding:52px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">The Campaign Lab · Field Manual Edition</div>
+    <h1>Stop boosting posts.<br>Start building <em>campaigns.</em></h1>
+    <p class="lede">A no-gatekeeping masterclass on the actual mechanics of paid ads, organic growth, brand, and email — the levers professionals pull, the math behind the money, and the platform-by-platform playbooks nobody hands you for free.</p>
+    <div class="hero-meta">
+      <span><b>10</b> modules</span>
+      <span><b>5</b> platform playbooks</span>
+      <span><b>Email · Brand · Paid · Organic</b></span>
+      <span><b>50+</b> vetted resources</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#m1">01 Foundations</a>
+    <a href="#m2">02 Strategy</a>
+    <a href="#m3">03 Funnel</a>
+    <a href="#m4">04 Paid Ads</a>
+    <a href="#m5">05 Creative</a>
+    <a href="#m6">06 Platforms</a>
+    <a href="#m7">07 Brand</a>
+    <a href="#m8">08 Email</a>
+    <a href="#m9">09 Measure</a>
+    <a href="#m10">10 Resources</a>
+  </div>
+</nav>
+
+<!-- ============ MODULE 1 ============ -->
+<section class="module" id="m1">
+  <div class="wrap">
+    <div class="mod-head"><span class="mod-num">MOD 01</span><h2>Foundations: what marketing actually is</h2></div>
+    <p class="mod-sub">Before tactics, get the mental model right. Most wasted budget comes from skipping this.</p>
+
+    <p>Marketing is the engineering of <strong>profitable demand</strong>. Everything else — the ads, the captions, the color of your button — is downstream of three questions: who is this for, what do they already want, and why should they choose you over the next option (including doing nothing)?</p>
+
+    <h3>The three jobs of all marketing</h3>
+    <div class="grid">
+      <div class="card"><h4>Get attention</h4><p>You cannot sell to people who never noticed you. Attention is the scarce resource — earn it with relevance, not volume.</p></div>
+      <div class="card"><h4>Build belief</h4><p>People buy when the perceived value exceeds perceived risk. Marketing closes that gap with proof, clarity, and trust.</p></div>
+      <div class="card"><h4>Trigger action</h4><p>An audience that admires you but never buys is a hobby. Every asset should make one next step obvious and easy.</p></div>
+    </div>
+
+    <div class="secret">
+      <span class="tag">High-value secret #1</span>
+      <strong>Demand is captured, not created.</strong> You almost never invent a desire — you intercept an existing one at the moment it's active. This is why "search" intent converts cheaper than "interrupt" intent, and why the most profitable first campaigns target people already shopping for what you sell.
+    </div>
+
+    <h3>The only formula that matters early</h3>
+    <p>Internalize unit economics before spending a cent. If you don't know these numbers you are gambling, not marketing.</p>
+    <div class="formula">
+      Profit per customer = <span class="hl">LTV</span> − <span class="hl">CAC</span><br>
+      where CAC = total spend ÷ customers acquired<br>
+      and you want <span class="hl">LTV : CAC ≥ 3 : 1</span> &nbsp;(payback &lt; 12 months ideally)
+    </div>
+    <p><strong>LTV</strong> = lifetime value (total gross profit one customer brings). <strong>CAC</strong> = cost to acquire one customer. If a customer is worth $300 and costs $250 to win, you have almost no margin to grow. Fix the economics first — better offer, higher prices, more repeat purchases — <em>then</em> scale traffic.</p>
+
+    <div class="pitfall">
+      <span class="tag">Common pitfall</span>
+      Chasing "cheap clicks." A $0.10 click that never buys is infinitely more expensive than a $4 click that converts. Optimize for revenue per visitor, never for vanity-cheap traffic.
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULE 2 ============ -->
+<section class="module" id="m2">
+  <div class="wrap">
+    <div class="mod-head"><span class="mod-num">MOD 02</span><h2>Strategy & positioning before a single ad</h2></div>
+    <p class="mod-sub">Tactics are infinite and cheap. Strategy is what makes a tactic work. Spend real time here.</p>
+
+    <h3>Step 1 — Define the customer with painful specificity</h3>
+    <ol class="steps">
+      <li>Write down the <strong>one</strong> person you serve best. Not "women 25–45" — "a new mom returning to work in month 3, sleep-deprived, guilty about screen time, $90k household." Specificity is leverage.</li>
+      <li>List their <strong>desired outcome</strong> in their words, the <strong>obstacle</strong> in the way, and the <strong>villain</strong> they blame (time, money, an industry, themselves).</li>
+      <li>Find where they already gather, what they already read/watch, and what language they use. You will reuse this language verbatim in your ads.</li>
+    </ol>
+
+    <h3>Step 2 — Sharpen your positioning</h3>
+    <p>Positioning is the answer to "why you, why now." Fill this template until it feels true and uncomfortable-specific:</p>
+    <div class="formula">For <span class="hl">[specific customer]</span> who <span class="hl">[struggle]</span>,<br>we are the <span class="hl">[category]</span> that <span class="hl">[unique benefit]</span><br>unlike <span class="hl">[alternative]</span>, because <span class="hl">[proof/mechanism]</span>.</div>
+
+    <div class="secret">
+      <span class="tag">High-value secret #2</span>
+      <strong>The "mechanism" is your moat.</strong> Anyone can claim "lose weight" or "grow faster." Naming a <em>specific named mechanism</em> ("the 16:8 protocol," "the 3-touch nurture sequence") makes the promise believable and ownable. Invent and name your method.
+    </div>
+
+    <h3>Step 3 — Engineer the offer</h3>
+    <p>A great offer beats great copy beats great targeting. Stack value so the price feels trivial by comparison. Use the four offer multipliers:</p>
+    <ul>
+      <li><strong>Dream outcome</strong> — make the payoff vivid and big.</li>
+      <li><strong>Perceived likelihood of success</strong> — guarantees, proof, case studies, risk reversal.</li>
+      <li><strong>Reduce time delay</strong> — "results in 14 days," fast onboarding, instant access.</li>
+      <li><strong>Reduce effort & sacrifice</strong> — done-for-you, templates, "we handle X."</li>
+    </ul>
+    <p>Maximize the top two, minimize the bottom two. That single rebalancing turns a flat offer into one people feel stupid saying no to.</p>
+  </div>
+</section>
+
+<!-- ============ MODULE 3 ============ -->
+<section class="module" id="m3">
+  <div class="wrap">
+    <div class="mod-head"><span class="mod-num">MOD 03</span><h2>The funnel & the customer journey</h2></div>
+    <p class="mod-sub">A campaign is not one message — it's a sequence matched to where someone is in their decision.</p>
+
+    <h3>The TOFU / MOFU / BOFU model</h3>
+    <table>
+      <tr><th>Stage</th><th>Mindset</th><th>Your job</th><th>Best formats</th><th>Metric</th></tr>
+      <tr><td><strong>Top (TOFU)</strong></td><td>"I have a problem / am curious"</td><td>Earn attention, educate, entertain</td><td>Short video, reels, blog, broad reach ads</td><td>Reach, CTR, watch-time</td></tr>
+      <tr><td><strong>Middle (MOFU)</strong></td><td>"I'm comparing options"</td><td>Build trust, demonstrate, capture email</td><td>Webinars, lead magnets, retargeting, reviews</td><td>Leads, cost/lead, opt-in rate</td></tr>
+      <tr><td><strong>Bottom (BOFU)</strong></td><td>"I'm ready to decide"</td><td>Remove risk, make the ask</td><td>Offers, demos, retargeting, email sequences</td><td>Conversions, CAC, ROAS</td></tr>
+    </table>
+
+    <div class="secret">
+      <span class="tag">High-value secret #3</span>
+      <strong>97% of cold traffic won't buy on the first visit — and that's fine.</strong> The money is in the follow-up. Capture an email or a retargeting pixel from the 97%, then convert them over days and weeks. Brands that win don't have better front-ends; they have relentless, valuable follow-up.
+    </div>
+
+    <h3>The minimum viable funnel</h3>
+    <ol class="steps">
+      <li><strong>Hook asset</strong> (organic post or cold ad) → drives attention.</li>
+      <li><strong>Lead magnet / landing page</strong> → trades value for an email or a click.</li>
+      <li><strong>Nurture</strong> (email sequence + retargeting ads) → builds belief over time.</li>
+      <li><strong>Offer</strong> → the clear, time-bound ask.</li>
+      <li><strong>Ascension</strong> → repeat purchase, upsell, referral. This is where LTV (and profit) actually lives.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ MODULE 4 ============ -->
+<section class="module" id="m4">
+  <div class="wrap">
+    <div class="mod-head"><span class="mod-num">MOD 04</span><h2>Paid ads: the engine room</h2></div>
+    <p class="mod-sub">Platform-agnostic principles that apply to Meta, Google, TikTok, LinkedIn, and everything after.</p>
+
+    <h3>How ad auctions really work</h3>
+    <p>You're not just bidding money. Every major platform ranks ads on <strong>bid × estimated action rate × ad quality</strong>. Translation: <em>better creative literally lowers your costs</em>, because the platform rewards ads people engage with by charging you less for the same result. Creative is the highest-leverage cost lever you have.</p>
+
+    <h3>Campaign structure that scales</h3>
+    <ul>
+      <li><strong>Keep it simple (CBO / Advantage+):</strong> fewer ad sets, let the algorithm distribute budget. Consolidation beats fragmentation in modern ad systems — they need volume of data per ad set to optimize.</li>
+      <li><strong>One clear objective per campaign.</strong> Don't ask one campaign to do awareness and conversions at once.</li>
+      <li><strong>Separate cold, warm, and retargeting</strong> audiences so messaging matches temperature.</li>
+    </ul>
+
+    <h3>The testing system (this is the real skill)</h3>
+    <ol class="steps">
+      <li><strong>Test the offer first</strong>, then the audience, then creative, then copy — in that order of impact.</li>
+      <li>Change <strong>one variable at a time</strong> or you'll never know what worked.</li>
+      <li>Give each test <strong>enough budget and time</strong> to reach statistical confidence (rule of thumb: ~50 conversions per ad set before judging).</li>
+      <li><strong>Kill losers fast, scale winners slowly</strong> (raise budget ~20% every few days so you don't reset the learning phase).</li>
+    </ol>
+
+    <div class="secret">
+      <span class="tag">High-value secret #4</span>
+      <strong>The 4:1 creative-to-everything-else ratio.</strong> Spend 80% of your effort on creative and offer, 20% on targeting and settings. On modern platforms the algorithm does the targeting for you if your creative tells it who to find. Most beginners do the opposite and wonder why nothing scales.
+    </div>
+
+    <div class="secret">
+      <span class="tag">High-value secret #5</span>
+      <strong>Retargeting is the cheapest money in advertising.</strong> Warm audiences (site visitors, video viewers, email list) convert at a fraction of cold CAC. Always run an "always-on" retargeting campaign — it quietly prints the best ROAS in the account.
+    </div>
+
+    <div class="pitfall">
+      <span class="tag">Common pitfall</span>
+      Turning ads off the moment they "don't work" on day one. The algorithm has a learning phase. Editing too often resets it. Set it, fund it, leave it a week, then judge on data — not nerves.
+    </div>
+
+    <h3>Bidding & budget logic</h3>
+    <table>
+      <tr><th>Goal</th><th>Bid strategy</th><th>When to use</th></tr>
+      <tr><td>Max volume</td><td>Lowest cost / max delivery</td><td>Learning a new account, gathering data</td></tr>
+      <tr><td>Predictable CAC</td><td>Cost cap / target CPA</td><td>Once you know your numbers and need margin control</td></tr>
+      <tr><td>Protect ROAS</td><td>ROAS goal / value bidding</td><td>E-commerce with strong purchase-value data</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ MODULE 5 ============ -->
+<section class="module" id="m5">
+  <div class="wrap">
+    <div class="mod-head"><span class="mod-num">MOD 05</span><h2>Creative & copywriting that converts</h2></div>
+    <p class="mod-sub">The single biggest lever. Master this and weak targeting still wins.</p>
+
+    <h3>The hook is 80% of the result</h3>
+    <p>On every feed, the first 1–3 seconds (or first line of text) decide whether anyone sees the rest. Engineer hooks deliberately. Proven hook patterns:</p>
+    <ul>
+      <li><strong>Pattern interrupt:</strong> something visually or verbally unexpected.</li>
+      <li><strong>Call out the audience:</strong> "If you run Facebook ads and…" — relevance signals.</li>
+      <li><strong>Bold claim / contrarian:</strong> "Everything you've heard about X is wrong."</li>
+      <li><strong>Open loop:</strong> "I made one change and tripled replies — here's what."</li>
+      <li><strong>Problem-aware:</strong> name the exact pain in their own words.</li>
+    </ul>
+
+    <h3>Copy frameworks worth memorizing</h3>
+    <div class="grid">
+      <div class="card"><h4>AIDA</h4><p>Attention → Interest → Desire → Action. The classic spine for almost any ad or page.</p></div>
+      <div class="card"><h4>PAS</h4><p>Problem → Agitate → Solve. Brutally effective for pain-driven offers. Name the pain, twist the knife gently, then relieve it.</p></div>
+      <div class="card"><h4>BAB</h4><p>Before → After → Bridge. Show their current world, the better world, and your offer as the bridge.</p></div>
+      <div class="card"><h4>4 U's</h4><p>Useful, Urgent, Unique, Ultra-specific. A checklist for any headline.</p></div>
+    </div>
+
+    <div class="secret">
+      <span class="tag">High-value secret #6</span>
+      <strong>Sell the outcome, not the feature.</strong> Nobody wants a "drill bit" — they want a hole, actually they want the shelf, actually they want the tidy home, actually they want to feel in control. Climb the ladder from feature → benefit → emotional payoff, and write at the highest rung your customer feels.
+    </div>
+
+    <div class="secret">
+      <span class="tag">High-value secret #7</span>
+      <strong>Proof beats persuasion.</strong> One specific customer result ("went from 12 to 140 leads/month in 6 weeks") outperforms a paragraph of adjectives. Collect testimonials, screenshots, numbers, and before/afters obsessively — they are your most valuable creative asset.
+    </div>
+
+    <h3>UGC & the "unpolished" advantage</h3>
+    <p>Across short-form platforms, native-looking, lo-fi, creator-style content (UGC) routinely beats glossy brand films — it doesn't look like an ad, so it gets watched. Build a pipeline of creators and authentic footage rather than one expensive shoot.</p>
+
+    <h3>The creative testing matrix</h3>
+    <p>Don't make "one good ad." Make many variations along these axes and let data choose:</p>
+    <table>
+      <tr><th>Axis</th><th>Variations to test</th></tr>
+      <tr><td>Hook</td><td>3–5 different opening lines / first frames</td></tr>
+      <tr><td>Format</td><td>UGC video, static, carousel, founder talking-head, demo</td></tr>
+      <tr><td>Angle</td><td>Time-saving, money-saving, status, fear-of-missing-out, identity</td></tr>
+      <tr><td>CTA</td><td>"Shop now," "Learn how," "Get the free guide"</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ MODULE 6 ============ -->
+<section class="module" id="m6">
+  <div class="wrap">
+    <div class="mod-head"><span class="mod-num">MOD 06</span><h2>Platform playbooks</h2></div>
+    <p class="mod-sub">Each platform rewards different behavior. Same strategy, tuned mechanics. Expand each.</p>
+
+    <details class="platform" open>
+      <summary><span class="pf-dot" style="background:#000"></span>TikTok</summary>
+      <div class="body">
+        <h4>What the algorithm rewards</h4>
+        <p>Watch-time and completion rate above all. TikTok shows every video to a small test pool first; strong retention earns wider distribution. Followers matter far less than the video's own performance — which means small accounts can go viral, and big accounts can flop.</p>
+        <h4>Organic playbook</h4>
+        <ul>
+          <li>Hook in <strong>1 second</strong> — movement, text-on-screen, a question, or a bold claim.</li>
+          <li>Post <strong>1–3× daily</strong>; treat it as volume + iteration, not perfection.</li>
+          <li>Ride <strong>trending sounds and formats</strong> early — the algorithm boosts participation in current trends.</li>
+          <li>Design for <strong>rewatch and comments</strong> (loops, "wait for it," mild controversy, save-worthy tips).</li>
+          <li>Native captions, vertical 9:16, no watermark from other apps.</li>
+        </ul>
+        <h4>Paid (TikTok Ads / Spark Ads)</h4>
+        <ul>
+          <li><strong>Spark Ads</strong> boost real organic posts — they keep social proof and feel native. Usually the best-performing format.</li>
+          <li>Make ads that <strong>"don't look like ads."</strong> Creator-style UGC wins.</li>
+          <li>Use <strong>Smart Performance / broad targeting</strong> and let creative do the targeting.</li>
+        </ul>
+        <div class="secret"><span class="tag">Platform secret</span>Whitelist creators (use their handle to run ads) so the ad runs from a real person's account — dramatically higher trust and CTR than brand-handle ads.</div>
+      </div>
+    </details>
+
+    <details class="platform">
+      <summary><span class="pf-dot" style="background:#d6249f"></span>Instagram</summary>
+      <div class="body">
+        <h4>What it rewards</h4>
+        <p>Reels for reach, carousels for saves & depth, Stories for relationship and selling to existing followers. Sends/shares are now a top ranking signal — content people DM to a friend travels furthest.</p>
+        <h4>Organic playbook</h4>
+        <ul>
+          <li><strong>Reels = top-of-funnel reach.</strong> Same short-form rules as TikTok; reuse content but remove the TikTok watermark.</li>
+          <li><strong>Carousels = saves and authority.</strong> Slide 1 is a hook, last slide is a CTA; design for "swipe to learn."</li>
+          <li><strong>Stories = warm conversion.</strong> Polls, question stickers, link stickers, behind-the-scenes. This is where your existing audience buys.</li>
+          <li>Optimize for <strong>shares/sends</strong> — make content worth DMing.</li>
+        </ul>
+        <h4>Paid (Meta Ads Manager)</h4>
+        <ul>
+          <li>Instagram and Facebook share one ads manager — run both, let placement be automatic (<strong>Advantage+ placements</strong>).</li>
+          <li>Use the <strong>Meta Pixel / Conversions API</strong> for tracking and retargeting — non-negotiable.</li>
+          <li><strong>Advantage+ Shopping campaigns</strong> for e-commerce are the current default workhorse.</li>
+          <li>Retarget Story viewers, Reel viewers, and engagers — cheapest conversions on the platform.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="platform">
+      <summary><span class="pf-dot" style="background:#1d9bf0"></span>X / Twitter</summary>
+      <div class="body">
+        <h4>What it rewards</h4>
+        <p>Replies, conversation, and dwell time. The algorithm heavily favors content that keeps people on-platform (so native text/threads beat outbound links) and that sparks discussion.</p>
+        <h4>Organic playbook</h4>
+        <ul>
+          <li>Win with <strong>strong opinions, useful threads, and timely takes.</strong> Build a recognizable point of view.</li>
+          <li><strong>Reply to bigger accounts</strong> with genuine value — borrow their audience.</li>
+          <li>Put links in a <strong>follow-up reply</strong>, not the main post, to avoid link suppression.</li>
+          <li>Consistency + engaging in your niche's conversations compounds faster here than almost anywhere.</li>
+        </ul>
+        <h4>Paid (X Ads)</h4>
+        <ul>
+          <li>Best for <strong>B2B, tech, finance, events, and launches</strong> — high-intent, conversation-driven niches.</li>
+          <li><strong>Keyword and follower-lookalike targeting</strong> let you reach people discussing relevant topics right now.</li>
+          <li>Promote your best-performing organic posts rather than building ad-only creative.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="platform">
+      <summary><span class="pf-dot" style="background:#ff0000"></span>YouTube</summary>
+      <div class="body">
+        <h4>What it rewards</h4>
+        <p>Click-through-rate on the thumbnail × average view duration. YouTube is a search + recommendation engine, so content has a long shelf life — a good video keeps earning for years (unlike a post that dies in a day).</p>
+        <h4>Organic playbook</h4>
+        <ul>
+          <li><strong>Title + thumbnail are 80% of the battle.</strong> Design the thumbnail first, then make the video deliver on it.</li>
+          <li>Strong hook in the <strong>first 15–30 seconds</strong>; restate the payoff to lift retention.</li>
+          <li>Target <strong>search intent</strong> ("how to…", "best…", "X vs Y") for evergreen traffic, plus broad "idea" videos for reach.</li>
+          <li><strong>Shorts</strong> for discovery → funnel viewers into long-form where trust (and selling) happens.</li>
+        </ul>
+        <h4>Paid (Google/YouTube Ads)</h4>
+        <ul>
+          <li><strong>In-stream skippable ads:</strong> hook before the 5-second skip, name the audience, lead with the payoff.</li>
+          <li>You only pay when someone watches 30s or interacts — so a strong filter in the first 5s saves money.</li>
+          <li>Layer <strong>intent audiences</strong> (in-market, custom segments built from competitor/keyword searches).</li>
+          <li>Excellent for retargeting site visitors with a longer demo or testimonial video.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="platform">
+      <summary><span class="pf-dot" style="background:#0a66c2"></span>LinkedIn &amp; Google Search (bonus)</summary>
+      <div class="body">
+        <h4>LinkedIn (B2B)</h4>
+        <ul>
+          <li>Organic: <strong>personal profiles outperform company pages</strong>. Founders posting insight, stories, and lessons beat corporate posts every time.</li>
+          <li>Hook in the first two lines (the "see more" cutoff). Document-carousels and text-with-image do well.</li>
+          <li>Paid: precise <strong>job-title, seniority, industry, company-size</strong> targeting — expensive clicks, but high-value B2B leads. Use lead-gen forms to cut friction.</li>
+        </ul>
+        <h4>Google Search</h4>
+        <ul>
+          <li>The highest-intent traffic that exists — people literally typing what they want. <strong>Start here if you sell something people search for.</strong></li>
+          <li>Structure by intent: bid most on <strong>"buy/hire/near me"</strong> keywords; capture research keywords cheaply.</li>
+          <li>Match ad → landing page → keyword tightly (message match) for high Quality Score and lower CPCs.</li>
+        </ul>
+        <div class="secret"><span class="tag">Cross-platform secret</span>Create once, atomize everywhere: one long YouTube video or podcast → clips for Reels/TikTok/Shorts → quotes for X → a carousel for IG/LinkedIn → a section for your newsletter. One idea, ten assets.</div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ MODULE 7 ============ -->
+<section class="module" id="m7">
+  <div class="wrap">
+    <div class="mod-head"><span class="mod-num">MOD 07</span><h2>Brand marketing: the long game</h2></div>
+    <p class="mod-sub">Performance ads harvest demand. Brand creates it. You need both.</p>
+
+    <p>Paid ads are like renting attention — stop paying and it stops. Brand is the asset you own: the set of memories and feelings that make people choose you <em>before</em> they compare prices. The famous "95-5 rule" of B2B (and most categories): only ~5% of buyers are in-market right now; brand keeps you in the memory of the 95% so you're the first call when they enter the market.</p>
+
+    <h3>The building blocks of a brand</h3>
+    <ul>
+      <li><strong>Distinctive assets:</strong> logo, color, font, sonic cue, mascot, catchphrase. Consistency makes you mentally available — recognizable in a half-second feed scroll.</li>
+      <li><strong>A clear point of view:</strong> what you believe and who you're for (and not for). Polarization beats blandness.</li>
+      <li><strong>Voice & tone:</strong> a consistent personality across every touchpoint.</li>
+      <li><strong>Category entry points:</strong> the situations where buyers should think of you ("need coffee fast," "team needs a CRM").</li>
+    </ul>
+
+    <div class="secret">
+      <span class="tag">High-value secret #8</span>
+      <strong>Be consistent, not clever.</strong> Brands grow by being <em>mentally available</em> (easy to recall) and <em>physically available</em> (easy to buy). Reusing the same distinctive assets relentlessly builds recall far faster than constantly reinventing your look. Boring consistency compounds.
+    </div>
+
+    <h3>The 60/40 budget split</h3>
+    <p>Long-run evidence (Binet & Field) suggests roughly <strong>60% of budget to brand-building</strong> (broad, emotional, long-term) and <strong>40% to activation</strong> (targeted, rational, short-term sales). Pure performance marketing eventually plateaus because you exhaust in-market demand; brand refills the top of the funnel.</p>
+  </div>
+</section>
+
+<!-- ============ MODULE 8 ============ -->
+<section class="module" id="m8">
+  <div class="wrap">
+    <div class="mod-head"><span class="mod-num">MOD 08</span><h2>Email marketing: the highest-ROI channel you own</h2></div>
+    <p class="mod-sub">You don't own your followers — the platform does. You own your email list. Build it relentlessly.</p>
+
+    <p>Email consistently returns more per dollar than almost any other channel, because the audience opted in, it's free to reach, and no algorithm sits between you and them. Treat list-building as a primary KPI of every campaign.</p>
+
+    <h3>Step-by-step: build the machine</h3>
+    <ol class="steps">
+      <li><strong>Create a lead magnet</strong> people actually want — a checklist, template, mini-course, discount, or tool. Specific and instantly useful beats "subscribe to our newsletter."</li>
+      <li><strong>Build a landing page</strong> with one job: trade the magnet for an email. One promise, one field, one button.</li>
+      <li><strong>Drive traffic</strong> (organic + paid + bio links) to that page, not your homepage.</li>
+      <li><strong>Welcome sequence (4–6 emails):</strong> deliver the magnet → tell your story → give pure value → handle objections → make a soft offer → make a firm offer.</li>
+      <li><strong>Ongoing rhythm:</strong> a regular value email (weekly works) plus campaigns around launches/promos.</li>
+      <li><strong>Segment & automate:</strong> behavior-based flows — abandoned cart, browse abandonment, post-purchase, win-back. These automations quietly earn the majority of email revenue.</li>
+    </ol>
+
+    <div class="secret">
+      <span class="tag">High-value secret #9</span>
+      <strong>The money is in the automations, not the broadcasts.</strong> Welcome, abandoned-cart, and post-purchase flows run 24/7 and typically drive a wildly disproportionate share of email revenue per send. Set them up once; they print money while you sleep. Build flows before you obsess over weekly newsletters.
+    </div>
+
+    <h3>Deliverability & open rates</h3>
+    <ul>
+      <li><strong>Subject line</strong> earns the open — curiosity, specificity, or clear benefit. Test relentlessly.</li>
+      <li><strong>From a real person's name</strong> beats a faceless brand.</li>
+      <li><strong>Authenticate your domain</strong> (SPF, DKIM, DMARC) or you'll land in spam.</li>
+      <li><strong>Prune dead subscribers</strong> — sending to people who never open hurts deliverability for everyone. A smaller engaged list beats a big dead one.</li>
+      <li>Write <strong>one idea per email</strong> with one clear CTA.</li>
+    </ul>
+
+    <div class="pitfall">
+      <span class="tag">Common pitfall</span>
+      Buying email lists. It tanks deliverability, violates anti-spam law (CAN-SPAM, GDPR, CASL), and the people never wanted to hear from you. Always grow your list with genuine opt-ins.
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULE 9 ============ -->
+<section class="module" id="m9">
+  <div class="wrap">
+    <div class="mod-head"><span class="mod-num">MOD 09</span><h2>Measurement, analytics & scaling</h2></div>
+    <p class="mod-sub">What gets measured gets managed. But measure the right things, not the flattering things.</p>
+
+    <h3>The metrics that matter (by stage)</h3>
+    <table>
+      <tr><th>Layer</th><th>Track</th><th>Why</th></tr>
+      <tr><td>Acquisition</td><td>CTR, CPM, CPC</td><td>Is the creative earning attention efficiently?</td></tr>
+      <tr><td>Conversion</td><td>CVR, CPL, CAC</td><td>Is traffic turning into leads/customers profitably?</td></tr>
+      <tr><td>Value</td><td>AOV, LTV, repeat rate</td><td>Is each customer worth enough to keep scaling?</td></tr>
+      <tr><td>Efficiency</td><td>ROAS, MER, payback period</td><td>Is the whole machine making money?</td></tr>
+    </table>
+    <p><strong>ROAS</strong> = revenue ÷ ad spend (per platform). <strong>MER</strong> (marketing efficiency ratio) = total revenue ÷ total marketing spend — the truest top-level number because it ignores platform self-reporting bias.</p>
+
+    <div class="secret">
+      <span class="tag">High-value secret #10</span>
+      <strong>Trust blended numbers over platform numbers.</strong> Every ad platform over-claims credit for the same sale (attribution overlap). Watch your <em>overall</em> MER and net new revenue as you change spend — that's the truth. If total spend goes up and total profit goes up, scale. If not, don't, no matter what the dashboard brags.
+    </div>
+
+    <h3>Set up tracking before you spend</h3>
+    <ul>
+      <li><strong>Analytics:</strong> GA4 + platform pixels + server-side tracking (Conversions API) for accuracy as cookies degrade.</li>
+      <li><strong>UTMs on every link</strong> so you know what drove what.</li>
+      <li><strong>A dashboard</strong> (even a simple sheet) tracking spend, revenue, CAC, and MER weekly.</li>
+    </ul>
+
+    <h3>How to scale without breaking it</h3>
+    <ol class="steps">
+      <li><strong>Find a winner</strong> — an ad/audience/offer combo that's profitable at small scale.</li>
+      <li><strong>Scale vertically</strong> — raise budget ~20% every 2–3 days to avoid resetting learning.</li>
+      <li><strong>Scale horizontally</strong> — duplicate winners into new audiences, placements, and platforms.</li>
+      <li><strong>Feed the machine fresh creative</strong> constantly — ad fatigue is real; winners decay. A creative pipeline is what separates accounts that plateau from accounts that compound.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ MODULE 10 ============ -->
+<section class="module" id="m10">
+  <div class="wrap">
+    <div class="mod-head"><span class="mod-num">MOD 10</span><h2>The resource vault</h2></div>
+    <p class="mod-sub">Vetted places to go deeper. I've grouped them by source and noted what each is best for. Always confirm current pricing and availability — platforms and course catalogs change.</p>
+
+    <h3>Free, authoritative & official</h3>
+    <ul class="resource">
+      <li><a href="https://skillshop.withgoogle.com/">Google Skillshop</a><span class="src">Free · Official</span> — official certifications for Google Ads, Search, YouTube, and Analytics (GA4). Start here for paid search and video.</li>
+      <li><a href="https://www.facebook.com/business/learn">Meta Blueprint</a><span class="src">Free · Official</span> — official Facebook/Instagram ads training and certifications.</li>
+      <li><a href="https://www.tiktok.com/business/en/learn">TikTok Academy / TikTok for Business</a><span class="src">Free · Official</span> — official TikTok ad and creative training.</li>
+      <li><a href="https://academy.hubspot.com/">HubSpot Academy</a><span class="src">Free · Certifications</span> — superb free certifications in inbound, email, content, social, and digital marketing.</li>
+      <li><a href="https://learndigital.withgoogle.com/digitalgarage">Google Digital Garage — Fundamentals of Digital Marketing</a><span class="src">Free</span> — solid free starter course covering the whole landscape.</li>
+      <li><a href="https://www.semrush.com/academy/">Semrush Academy</a><span class="src">Free</span> — strong on SEO, content, and competitive research.</li>
+    </ul>
+
+    <h3>Coursera (university-backed, audit free / certificate paid)</h3>
+    <ul class="resource">
+      <li><a href="https://www.coursera.org/professional-certificates/google-digital-marketing-ecommerce">Google Digital Marketing &amp; E-commerce Professional Certificate</a><span class="src">Coursera</span> — comprehensive beginner-to-job path.</li>
+      <li><a href="https://www.coursera.org/specializations/digital-marketing">Digital Marketing Specialization — University of Illinois</a><span class="src">Coursera</span> — academic depth on strategy, analytics, and channels.</li>
+      <li><a href="https://www.coursera.org/learn/wharton-introduction-marketing">Introduction to Marketing — Wharton (UPenn)</a><span class="src">Coursera</span> — branding, customer-centricity, go-to-market from a top business school.</li>
+      <li><a href="https://www.coursera.org/specializations/social-media-marketing">Social Media Marketing Specialization — Northwestern</a><span class="src">Coursera</span> — platform strategy and content.</li>
+    </ul>
+
+    <h3>Udemy (practical, frequently on sale)</h3>
+    <ul class="resource">
+      <li><a href="https://www.udemy.com/topic/digital-marketing/">Udemy — Digital Marketing courses</a><span class="src">Udemy</span> — search "The Complete Digital Marketing Course" and top-rated Meta/Google Ads classes; filter by highest rating and most recent.</li>
+      <li><a href="https://www.udemy.com/topic/facebook-ads/">Udemy — Facebook/Meta Ads</a><span class="src">Udemy</span> — hands-on, build-along ad courses.</li>
+      <li><a href="https://www.udemy.com/topic/email-marketing/">Udemy — Email Marketing</a><span class="src">Udemy</span> — practical flows and automation walkthroughs.</li>
+    </ul>
+
+    <h3>Harvard & elite institutions</h3>
+    <ul class="resource">
+      <li><a href="https://pll.harvard.edu/subject/marketing">Harvard Online — Marketing courses</a><span class="src">Harvard</span> — including Harvard Business School Online's Digital Marketing Strategy and "Marketing in a Digital World."</li>
+      <li><a href="https://online.hbs.edu/courses/">Harvard Business School Online</a><span class="src">Harvard</span> — strategy-level programs for the brand/positioning side.</li>
+      <li><a href="https://www.edx.org/learn/marketing">edX — Marketing (Harvard, MIT, Wharton, more)</a><span class="src">edX</span> — university courses, many auditable free.</li>
+    </ul>
+
+    <h3>YouTube channels (free, current, practical)</h3>
+    <ul class="resource">
+      <li><a href="https://www.youtube.com/results?search_query=neil+patel+marketing">Neil Patel</a><span class="src">YouTube</span> — SEO, content, and broad digital marketing tactics.</li>
+      <li><a href="https://www.youtube.com/results?search_query=adam+erhart+marketing">Adam Erhart</a><span class="src">YouTube</span> — clear strategy and paid-ads breakdowns for small business.</li>
+      <li><a href="https://www.youtube.com/results?search_query=gary+vaynerchuk">GaryVee</a><span class="src">YouTube</span> — social/organic content strategy and attention.</li>
+      <li><a href="https://www.youtube.com/results?search_query=alex+hormozi+offers">Alex Hormozi</a><span class="src">YouTube</span> — offers, value equation, and unit economics (see his books <em>$100M Offers</em> and <em>$100M Leads</em>).</li>
+      <li><a href="https://www.youtube.com/results?search_query=ali+abdaal+youtube+growth">Creator-growth channels</a><span class="src">YouTube</span> — search "YouTube growth," "thumbnail CTR," and "hook writing" for current tactical videos.</li>
+      <li><a href="https://www.youtube.com/results?search_query=email+marketing+klaviyo+flows">Email/Klaviyo flow tutorials</a><span class="src">YouTube</span> — search "Klaviyo flows" or "email automation" for build-alongs.</li>
+    </ul>
+
+    <h3>Books that punch above their weight</h3>
+    <ul class="resource">
+      <li><strong>Building a StoryBrand</strong> — Donald Miller (messaging clarity).</li>
+      <li><strong>$100M Offers</strong> &amp; <strong>$100M Leads</strong> — Alex Hormozi (offers + lead gen).</li>
+      <li><strong>Breakthrough Advertising</strong> — Eugene Schwartz (timeless copy/demand theory).</li>
+      <li><strong>How Brands Grow</strong> — Byron Sharp (the evidence behind brand growth).</li>
+      <li><strong>Influence</strong> — Robert Cialdini (the psychology of persuasion).</li>
+      <li><strong>Made to Stick</strong> — Chip &amp; Dan Heath (ideas that spread).</li>
+    </ul>
+
+    <div class="secret">
+      <span class="tag">How to actually use this vault</span>
+      Don't binge courses. Pick <strong>one channel</strong> you'll run (say Meta ads + email), do <strong>one official course</strong> on it (Meta Blueprint + HubSpot Email), then <strong>launch a real $5–20/day campaign</strong> and learn by doing. Tactical skill comes from reps with real money on the line, not from more videos.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Strategy first. Offer second. Creative third. Everything else is dials.</p>
+    <p>The Campaign Lab — a self-study marketing masterclass. Verify current platform features, policies, and course pricing before acting; the fundamentals here outlast the interfaces.</p>
+  </div>
+</footer>
+
+</body>
+</html>
